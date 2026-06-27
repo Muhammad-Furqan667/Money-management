@@ -1,0 +1,116 @@
+/* ============================================================
+   variables.css — Design tokens. Single source of truth for
+   color, spacing, radius, shadow, and typography across the app.
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --brand-50:  #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+
+  /* Semantic */
+  --success-500: #10b981;
+  --success-100: #d1fae5;
+  --danger-500:  #ef4444;
+  --danger-100:  #fee2e2;
+  --warning-500: #f59e0b;
+  --warning-100: #fef3c7;
+  --info-500:    #3b82f6;
+  --info-100:    #dbeafe;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 22px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 34px;
+
+  /* Layout */
+  --sidebar-width: 260px;
+  --sidebar-width-collapsed: 76px;
+  --topbar-height: 68px;
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- LIGHT THEME (default) ---------- */
+:root,
+[data-theme='light'] {
+  --bg-app: #f5f6fb;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f9fafc;
+  --bg-hover: #f1f2f9;
+  --border-subtle: #e7e9f3;
+  --border-default: #dcdfeb;
+
+  --text-primary: #1a1d29;
+  --text-secondary: #5d6173;
+  --text-tertiary: #9298ad;
+  --text-on-brand: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(20, 22, 40, 0.04);
+  --shadow-md: 0 4px 12px rgba(20, 22, 40, 0.06);
+  --shadow-lg: 0 12px 32px rgba(20, 22, 40, 0.10);
+  --shadow-brand: 0 8px 20px rgba(79, 70, 229, 0.25);
+
+  --sidebar-bg: #181a2a;
+  --sidebar-text: #c4c7da;
+  --sidebar-text-active: #ffffff;
+  --sidebar-bg-active: rgba(99, 102, 241, 0.18);
+}
+
+/* ---------- DARK THEME ---------- */
+[data-theme='dark'] {
+  --bg-app: #0f1117;
+  --bg-surface: #181a24;
+  --bg-surface-alt: #1e212d;
+  --bg-hover: #242736;
+  --border-subtle: #272a38;
+  --border-default: #323647;
+
+  --text-primary: #f1f2f8;
+  --text-secondary: #a3a7bd;
+  --text-tertiary: #6b7088;
+  --text-on-brand: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.45);
+  --shadow-brand: 0 8px 24px rgba(99, 102, 241, 0.35);
+
+  --sidebar-bg: #0c0d15;
+  --sidebar-text: #8d91a8;
+  --sidebar-text-active: #ffffff;
+  --sidebar-bg-active: rgba(99, 102, 241, 0.22);
+}

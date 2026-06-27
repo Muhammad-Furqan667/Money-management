@@ -1,0 +1,78 @@
+.card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-5);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.card-no-padding {
+  padding: 0;
+}
+
+.card-hoverable:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ---------- Stat Card ---------- */
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: var(--brand-100);
+  color: var(--brand-600);
+}
+
+.stat-card-brand .stat-card-icon { background: var(--brand-100); color: var(--brand-600); }
+.stat-card-success .stat-card-icon { background: var(--success-100); color: var(--success-500); }
+.stat-card-danger .stat-card-icon { background: var(--danger-100); color: var(--danger-500); }
+.stat-card-warning .stat-card-icon { background: var(--warning-100); color: var(--warning-500); }
+.stat-card-info .stat-card-icon { background: var(--info-100); color: var(--info-500); }
+
+.stat-card-trend {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+.trend-up { color: var(--success-500); background: var(--success-100); }
+.trend-down { color: var(--danger-500); background: var(--danger-100); }
+
+.stat-card-value {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-top: var(--space-1);
+}
+
+.stat-card-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-card-trend-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}

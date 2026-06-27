@@ -1,0 +1,45 @@
+.grocery-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.grocery-tabs button {
+  background: none;
+  border: none;
+  padding: var(--space-3) var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-tertiary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--transition-fast);
+}
+
+.grocery-tabs button:hover {
+  color: var(--text-primary);
+}
+
+.grocery-tab-active {
+  color: var(--brand-600) !important;
+  border-bottom-color: var(--brand-600) !important;
+}
+
+.grocery-search {
+  max-width: 320px;
+  margin-bottom: var(--space-4);
+}
+
+.grocery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+@media (max-width: 1100px) {
+  .grocery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grocery-grid { grid-template-columns: 1fr; }
+}

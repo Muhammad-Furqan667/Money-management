@@ -1,0 +1,69 @@
+.loans-tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.loans-tabs button {
+  background: none;
+  border: none;
+  padding: var(--space-3) var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-tertiary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--transition-fast);
+}
+
+.loans-tabs button:hover {
+  color: var(--text-primary);
+}
+
+.loans-tab-active {
+  color: var(--brand-600) !important;
+  border-bottom-color: var(--brand-600) !important;
+}
+
+.loan-payment-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  background: var(--bg-surface-alt);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.loan-payment-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loan-payment-summary span {
+  font-size: var(--font-size-xs);
+}
+
+.loan-payment-form {
+  margin-bottom: var(--space-4);
+}
+
+.loan-payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.loan-payment-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+.loan-payment-list li:hover {
+  background: var(--bg-hover);
+}

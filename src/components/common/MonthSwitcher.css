@@ -1,0 +1,33 @@
+.month-switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 6px 10px;
+}
+
+.month-switcher span {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  min-width: 130px;
+  text-align: center;
+}
+
+.month-switcher button {
+  background: var(--bg-surface-alt);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background var(--transition-fast);
+}
+
+.month-switcher button:hover {
+  background: var(--bg-hover);
+}

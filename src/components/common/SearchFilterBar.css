@@ -1,0 +1,16 @@
+.search-filter-bar {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.search-filter-search {
+  flex: 1;
+  min-width: 220px;
+}
+
+.search-filter-select {
+  width: auto;
+  min-width: 180px;
+}
