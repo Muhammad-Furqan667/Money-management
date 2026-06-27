@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast'
 import {
   FiArrowDownCircle, FiArrowUpCircle, FiDollarSign, FiClock,
   FiUsers, FiAlertTriangle, FiShoppingCart, FiPlus,
@@ -37,22 +38,24 @@ export default function Dashboard() {
   const load = useCallback(async () => {
     if (!user?.token) return
     setLoading(true)
-    try {
-      const [s, exp, dues, budgets, lists] = await Promise.all([
-        getDashboardSummary(user.token, month),
-        getDashboardRecentExpenses(user.token, 5),
-        getDashboardUpcomingLoanDues(user.token, 5),
-        listBudgetsWithProgress(user.token, month),
-        getDashboardRecentGroceryLists(user.token, 4),
-      ])
-      setSummary(s)
-      setRecentExpenses(exp)
-      setUpcomingDues(dues)
-      setBudgetWarnings(budgets.filter((b) => b.status !== 'ok'))
-      setRecentGroceryLists(lists)
-    } finally {
-      setLoading(false)
-    }
+
+    // Load each section independently so one failure doesn't blank the entire dashboard
+    const settle = (p) => p.catch((err) => { console.error('Dashboard section error:', err); return null })
+
+    const [s, exp, dues, budgets, lists] = await Promise.all([
+      settle(getDashboardSummary(user.token, month)),
+      settle(getDashboardRecentExpenses(user.token, 5)),
+      settle(getDashboardUpcomingLoanDues(user.token, 5)),
+      settle(listBudgetsWithProgress(user.token, month)),
+      settle(getDashboardRecentGroceryLists(user.token, 4)),
+    ])
+
+    setSummary(s ?? null)
+    setRecentExpenses(exp ?? [])
+    setUpcomingDues(dues ?? [])
+    setBudgetWarnings((budgets ?? []).filter((b) => b.status !== 'ok'))
+    setRecentGroceryLists(lists ?? [])
+    setLoading(false)
   }, [user?.token, month])
 
   useEffect(() => { load() }, [load])

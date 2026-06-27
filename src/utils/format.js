@@ -1,11 +1,11 @@
 const CURRENCY_SYMBOLS = {
   PKR: 'Rs',
   USD: '$',
-  EUR: '€',
-  GBP: '£',
-  AED: 'AED',
-  SAR: 'SAR',
-  INR: '₹',
+  // EUR: '€',
+  // GBP: '£',
+  // AED: 'AED',
+  // SAR: 'SAR',
+  // INR: '₹',
 }
 
 export function formatCurrency(amount, currency = 'PKR') {
@@ -26,8 +26,11 @@ export function monthLabel(date) {
 }
 
 export function firstOfMonth(date = new Date()) {
+  // Use local date parts to avoid UTC timezone shifting the month
   const d = new Date(date)
-  return new Date(d.getFullYear(), d.getMonth(), 1).toISOString().slice(0, 10)
+  const y = d.getFullYear()
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  return `${y}-${m}-01`
 }
 
 export function shiftMonth(date, delta) {
